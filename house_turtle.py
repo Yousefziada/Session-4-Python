@@ -1,5 +1,19 @@
 import turtle
 
+
+def _validate_positive_number(name, value):
+    """Ensure a dimension argument is a positive, finite number.
+
+    Raises:
+        TypeError: If value is not an int/float (bools are rejected).
+        ValueError: If value is not strictly positive.
+    """
+    if isinstance(value, bool) or not isinstance(value, (int, float)):
+        raise TypeError(f"{name} must be a number, got {type(value).__name__}")
+    if value <= 0:
+        raise ValueError(f"{name} must be a positive number, got {value}")
+
+
 def draw_square(t, side_length):
     for _ in range(4):
         t.forward(side_length)
@@ -30,12 +44,34 @@ def draw_house(body_side_length, circular_window_radius, rectangular_door_length
         circular_window_radius (float): Radius of the circular windows.
         rectangular_door_length (float): Length of the rectangular door.
         rectangular_door_width (float): Width of the rectangular door.
+
+    Raises:
+        TypeError: If any dimension is not a number.
+        ValueError: If any dimension is not strictly positive.
+        RuntimeError: If the turtle graphics screen cannot be initialized
+            (e.g. no display is available).
     """
 
-    # Create the turtle screen
-    screen = turtle.Screen()
+    # Validate inputs up front so bad arguments fail with a clear message
+    # instead of a cryptic error deep inside the turtle drawing calls.
+    _validate_positive_number("body_side_length", body_side_length)
+    _validate_positive_number("circular_window_radius", circular_window_radius)
+    _validate_positive_number("rectangular_door_length", rectangular_door_length)
+    _validate_positive_number("rectangular_door_width", rectangular_door_width)
+
+    # Create the turtle screen. Turtle raises tkinter.TclError when no display
+    # is available; surface that as a clear, actionable RuntimeError.
+    try:
+        screen = turtle.Screen()
+    except turtle.Terminator:
+        raise
+    except Exception as exc:
+        raise RuntimeError(
+            "Unable to initialize the turtle graphics screen; "
+            "a graphical display is required to draw the house."
+        ) from exc
     screen.title("House with Stars")
-    
+
     # Create a turtle object
     t = turtle.Turtle()
     t.speed(3)  # Set drawing speed
