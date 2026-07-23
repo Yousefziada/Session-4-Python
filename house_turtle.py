@@ -76,4 +76,5 @@ def draw_house(body_side_length, circular_window_radius, rectangular_door_length
     screen.mainloop()
 
 # Example usage
-draw_house(200, 30, 50, 80)
+if __name__ == "__main__":
+    draw_house(200, 30, 50, 80)
