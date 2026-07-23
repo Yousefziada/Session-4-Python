@@ -1,24 +1,12 @@
 import turtle
 
-def draw_square(t, side_length):
-    for _ in range(4):
-        t.forward(side_length)
-        t.left(90)
-
-def draw_circle(t, radius):
-    t.circle(radius)
-
-def draw_rectangle(t, length, width):
-    for _ in range(2):
-        t.forward(length)
-        t.left(90)
-        t.forward(width)
-        t.left(90)
-
-def draw_star(t):
-    for _ in range(5):
-        t.forward(50)
-        t.right(144)
+from turtle_shapes import (
+    draw_circle,
+    draw_rectangle,
+    draw_square,
+    draw_star,
+    move_to,
+)
 
 def draw_house(body_side_length, circular_window_radius, rectangular_door_length, rectangular_door_width):
     """
@@ -41,35 +29,25 @@ def draw_house(body_side_length, circular_window_radius, rectangular_door_length
     t.speed(3)  # Set drawing speed
 
     # Draw the house body
-    t.penup()
-    t.goto(-body_side_length / 2, -body_side_length / 2)
-    t.pendown()
+    move_to(t, -body_side_length / 2, -body_side_length / 2)
     draw_square(t, body_side_length)
 
     # Draw the first circular window (left)
-    t.penup()
-    t.goto(-body_side_length / 4, body_side_length / 4 - circular_window_radius)
-    t.pendown()
+    move_to(t, -body_side_length / 4, body_side_length / 4 - circular_window_radius)
     draw_circle(t, circular_window_radius)
 
     # Draw the second circular window (right)
-    t.penup()
-    t.goto(body_side_length / 4, body_side_length / 4 - circular_window_radius)
-    t.pendown()
+    move_to(t, body_side_length / 4, body_side_length / 4 - circular_window_radius)
     draw_circle(t, circular_window_radius)
 
     # Draw the rectangular door
-    t.penup()
-    t.goto(-rectangular_door_length / 2, -body_side_length / 2)
-    t.pendown()
+    move_to(t, -rectangular_door_length / 2, -body_side_length / 2)
     draw_rectangle(t, rectangular_door_length, rectangular_door_width)
 
     # Draw stars above the house
     star_positions = [(-150, 150), (-50, 180), (50, 180), (150, 150), (0, 220)]
     for x, y in star_positions:
-        t.penup()
-        t.goto(x, y)
-        t.pendown()
+        move_to(t, x, y)
         draw_star(t)
 
     # Wait for the user to close the window
